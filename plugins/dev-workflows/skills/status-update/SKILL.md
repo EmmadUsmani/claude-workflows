@@ -402,7 +402,7 @@ Record what each lookup found; unresolved items are flagged in Phase 5, not drop
 Fetch release assets with:
 
 ```bash
-D=~/Desktop/status-update-<YYYY-MM-DD>; mkdir -p $D
+D=<sandbox_dir>/adhoc/<YYYY-MM-DD>-status-update; mkdir -p $D
 gh release download <tag> --repo <owner/repo> --pattern '*.mp4' --dir $D --skip-existing
 ```
 
@@ -490,7 +490,7 @@ current. Reorders, rewordings and "drop that" are normal.
   1. In the self-DM composer, select all and copy — copying within Slack keeps the links and
      nested lists.
   2. Paste into the `<status_channel>` composer.
-  3. Attach any files (e.g. videos in `~/Desktop/status-update-<date>/`) and send.
+  3. Attach any files (e.g. videos in `<sandbox_dir>/adhoc/<date>-status-update/`) and send.
 - **"post it"** (explicit, this draft) → `slack_send_message` to `<status_channel>` and return
   the permalink. Before sending, warn once if the text points at attachments ("see attached
   demo") — the tool can't attach files, so they should post it themselves from the self-DM draft

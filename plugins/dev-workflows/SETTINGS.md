@@ -27,12 +27,12 @@ adding it to the settings section. Skills never guess a value for an outward-fac
 
 | Key | Default | What it is | Used by |
 |---|---|---|---|
-| `sandbox_dir` | `~/projects/sandbox` | Your durable scratch repo: scratch work in `<sandbox_dir>/adhoc/YYYY-MM-DD-slug/`, persistent artifacts in `<sandbox_dir>/tickets/<topic>/` | bug-intake, cloud-agent-work, cloud-runtime, deep-pr-review, firefighter-loop, mine-sessions, one-pager, pr-review-graph, prod-script, render-pipeline-debug, research-doc, sandbox-tool, slack-message, status-update, vendor-api-probe, visual-explainer, warehouse-data |
+| `sandbox_dir` | `~/projects/sandbox` | Your durable scratch repo: scratch work in `<sandbox_dir>/adhoc/YYYY-MM-DD-slug/`, persistent artifacts in `<sandbox_dir>/tickets/<topic>/` | bug-intake, cloud-agent-work, cloud-runtime, deep-pr-review, firefighter-loop, mine-sessions, one-pager, pr-review-graph, prod-script, render-pipeline-debug, research-doc, sandbox-tool, ship-pr, slack-message, status-update, vendor-api-probe, verify-in-app, visual-explainer, warehouse-data |
 | `sandbox_autocommit` | `true` | Commit what a skill writes into `<sandbox_dir>` immediately (own paths only, never pushed), when it is a git repo | bug-intake, cloud-runtime, firefighter-loop, mine-sessions, one-pager, pr-review-graph, research-doc, sandbox-tool, slack-message, visual-explainer |
 | `notes_dir` | `~/notes` | A Markdown / Obsidian vault for durable notes | bug-intake, cloud-runtime, daily-summary, deep-pr-review, mine-sessions, research-doc, visual-explainer |
 | `review_dir` | `<notes_dir>/code-review` | Where PR review docs go | deep-pr-review, pr-review-graph, research-doc |
 | `docs_site` | *(none)* | Path to a static docs-site repo (Astro, Docusaurus, MkDocs…) | bug-intake, cloud-runtime, research-doc, visual-explainer |
-| `screenshots_dir` | `~/Desktop/<TICKET>/{before,after}/` | Before/after evidence for a change; already ends in `{before,after}/` | bug-intake, ship-pr, verify-in-app |
+| `screenshots_dir` | `<sandbox_dir>/tickets/<TICKET>/screenshots/{before,after}/` | Before/after evidence for a change; already ends in `{before,after}/` | bug-intake, ship-pr, verify-in-app |
 | `dev_url` | `http://localhost:3000` | The app as you open it locally; skills derive the dev port from it | agent-team, bug-intake, deep-pr-review, demo-video, dev-doctor, render-pipeline-debug, ship-pr, verify-in-app, worktree-create, worktree-dev-server |
 | `dev_cmd` | detected (`bin/dev`, `npm run dev`, `docker compose up`…) | How the project boots its dev server | dev-doctor, worktree-dev-server |
 | `worktrees_dir` | `<repo>/.worktrees` | Where worktrees are created | agent-team, deep-pr-review, dev-doctor, firefighter-loop, pr-review-graph, prod-script, worktree-create, worktree-dev-server |

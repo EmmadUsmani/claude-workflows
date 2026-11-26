@@ -259,11 +259,11 @@ git diff "$BASE" -- <fix-paths> | cmp - "$PATCH" && echo "fix restored"   # MUST
   { "filename": ".playwright-mcp/<slug>-01-after.png", "target": "#the-container",
     "element": "the panel under test", "type": "png", "scale": "css" }
   ```
-  `<screenshots_dir>` names a before/after pair of folders (default `~/Desktop/<TICKET>/{before,after}/`).
+  `<screenshots_dir>` names a before/after pair of folders (default `<sandbox_dir>/tickets/<TICKET>/screenshots/{before,after}/`).
   Copy each shot into the matching one:
   ```bash
-  cp <allowed-root>/.playwright-mcp/<slug>-*-after.png  ~/Desktop/<TICKET>/after/    # <screenshots_dir> with {before,after} → after
-  cp <allowed-root>/.playwright-mcp/<slug>-*-before.png ~/Desktop/<TICKET>/before/
+  cp <allowed-root>/.playwright-mcp/<slug>-*-after.png  <sandbox_dir>/tickets/<TICKET>/screenshots/after/    # <screenshots_dir>, after side
+  cp <allowed-root>/.playwright-mcp/<slug>-*-before.png <sandbox_dir>/tickets/<TICKET>/screenshots/before/
   ```
   Then **`Read` the PNG** to confirm it isn't blank/half-built before citing it.
   `<allowed-root>` is whatever the "outside allowed roots" error lists — the MCP server's own
@@ -342,7 +342,7 @@ Hand the finished pack to **ship-pr** for the PR description and private-repo im
 - **`fullPage: true` composites fixed-position elements over the content** (nav flyouts, an admin
   sidebar that expands on hover) ⇒ scoped `target` shot.
 - **Screenshot paths are sandboxed to the MCP server's allowed roots** — by default its launch
-  directory, which may be a different repo from the one you're verifying. `~/Desktop/x.png` →
+  directory, which may be a different repo from the one you're verifying. `~/shots/x.png` →
   `File access denied: … is outside allowed roots. Allowed roots: <dir>/.playwright-mcp, <dir>`.
   Save inside a listed root, then `cp`. That root's `.playwright-mcp/` may not be gitignored —
   snapshots and console logs then show up as untracked files in *that* repo; delete them when done.

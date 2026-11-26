@@ -11,7 +11,7 @@ automated review. Follow the phases in order; skip a phase only when it clearly
 doesn't apply (e.g. no UI surface → no screenshots) and say so.
 
 Settings used (see the plugin's SETTINGS.md): `<cloud_agent>` (default `none`), `<cloud_env>`,
-`<screenshots_dir>` (default `~/Desktop/<TICKET>/{before,after}/` — it already ends in
+`<screenshots_dir>` (default `<sandbox_dir>/tickets/<TICKET>/screenshots/{before,after}/` — it already ends in
 `{before,after}/`, so its parent is the per-PR folder), `<issue_tracker>` (default `github`),
 `<pr_preview_label>` (optional), `<dev_url>` (worktree caveat), `<warehouse>` and `<ops_bot>` (only for the prod-safety
 paragraph in §6).
@@ -145,7 +145,7 @@ process cwd). Run it; don't re-derive it here.
 What stays this skill's call:
 
 - **One before/after pair per PR, for current behavior** — not one per variant or record, and never a v1/v2 comparison. A resting/hover-only change can have an identical "before": capture it and say so rather than skipping the row. If the implementation changes materially later, **re-shoot at the final state** and prune the superseded PNGs from the assets branch.
-- **Folder per PR: `<screenshots_dir>`** (default `~/Desktop/<TICKET-or-slug>/{before,after}/`, i.e. a `before/` and an `after/` subfolder) — the canonical foldering for the plugin, referenced from verify-in-app. **`Read` each PNG before citing it as evidence**, and `rm` any strays left in the repo (`git status --short` must be clean).
+- **Folder per PR: `<screenshots_dir>`** (default `<sandbox_dir>/tickets/<TICKET-or-slug>/screenshots/{before,after}/`, i.e. a `before/` and an `after/` subfolder) — the canonical foldering for the plugin, referenced from verify-in-app. **`Read` each PNG before citing it as evidence**, and `rm` any strays left in the repo (`git status --short` must be clean).
 - These local copies are the human-facing deliverable. You'll host a copy for the PR separately (next phase).
 
 ## 4. Open the PR (non-draft) with a strong description
@@ -243,7 +243,7 @@ working tree nor your real index:
 ```bash
 BRANCH=<slug>-screenshots     # SLASH-FREE: `assets/foo` breaks blob/<branch>/<path> resolution
 export GIT_INDEX_FILE=$(mktemp -t pr-assets-index); rm -f "$GIT_INDEX_FILE"
-SHOTS=<screenshots_dir>   # already ends in {before,after}/ — so use its parent, e.g. ~/Desktop/<TICKET-or-slug>
+SHOTS=<screenshots_dir>   # already ends in {before,after}/ — so use its parent, e.g. <sandbox_dir>/tickets/<TICKET-or-slug>/screenshots
 for f in "$SHOTS"/before/*.png "$SHOTS"/after/*.png; do
   name="pr-assets/$(basename "$(dirname "$f")")-$(basename "$f")"   # before-foo.png / after-foo.png
   git update-index --add --cacheinfo 100644,"$(git hash-object -w "$f")","$name"

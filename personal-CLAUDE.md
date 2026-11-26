@@ -69,8 +69,9 @@ the dev-workflows plugin.
 - Plain Node.js (built-ins only, runs as `node file.js`), not Ruby or Python, for any standalone script the user runs or reads. Code that runs inside an app (a Rails console, a Django shell) uses that app's language. Your own throwaways can be whatever is convenient.
 - Personal workflows live in this plugin repo, not inside a project repo.
 - Scratch goes in one `<sandbox_dir>/adhoc/YYYY-MM-DD-slug/`; persistent work in `<sandbox_dir>/tickets/<topic>/`.
+- Local outputs the user may look at later (screenshots, recordings, test evidence, logs, exports) go in the current work's subfolder of `<sandbox_dir>` (its `tickets/<topic>/` or `adhoc/YYYY-MM-DD-slug/`, created if there isn't one), never `~/Desktop`, `~/Downloads`, `/tmp` or the sandbox root. Briefs to other agents say the same.
 - Explainers via /visual-explainer, published as private Artifacts unless they hold customer data; a PR the user must review gets a one-pager (/one-pager).
-- PR evidence: when the cloud agent built the change, its hosted screenshots/recordings embedded in the PR; local runs save to `<screenshots_dir>` (default `~/Desktop/<TICKET>/{before,after}/`).
+- PR evidence: when the cloud agent built the change, its hosted screenshots/recordings embedded in the PR; local runs save to `<screenshots_dir>` (default `<sandbox_dir>/tickets/<TICKET>/screenshots/{before,after}/`).
 
 ## dev-workflows settings
 <!-- See plugins/dev-workflows/SETTINGS.md for every key and its default. Delete lines you don't need. -->
