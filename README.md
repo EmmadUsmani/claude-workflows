@@ -8,7 +8,7 @@ Nothing here assumes a particular company, product or stack. Anything that diffe
 
 | Plugin | Description |
 |--------|-------------|
-| [dev-workflows](#dev-workflows) | PRs and stacks, worktrees and local dev recovery, in-app verification, guarded production investigation, bug intake, docs and visual explainers, writing, and multi-agent delegation |
+| [dev-workflows](#dev-workflows) | PRs and stacks, worktrees and local dev recovery, Mac disk cleanup, in-app verification, guarded production investigation, bug intake, docs and visual explainers, writing, and multi-agent delegation |
 
 ## Installation
 
@@ -59,6 +59,7 @@ Mode-bearing skills share one autonomy vocabulary — `--report-only` | `--appro
 | `/worktree-create` | `git worktree add` plus a per-project provisioning checklist: env symlinks verified (never read), own port, isolated Docker Compose project, optional own DB, deps. |
 | `/worktree-dev-server` | Boot `<dev_cmd>` from a worktree in the background on the right port, readiness polling that can't be fooled, clean shutdown of only what you started. |
 | `/dev-doctor` | Symptom-first diagnosis of a broken local stack — who owns the port, is shared infra up, was it booted right, is the output cached, is the queue starved — before blaming your diff. |
+| `/mac-cleanup` | Free disk space on a Mac: read-only scan, a keep/delete list with sizes and reasons, deletion only of approved groups, measured result. Flags possible only copies and respects `<cleanup_keep>`. |
 
 ### Verification & investigation
 
