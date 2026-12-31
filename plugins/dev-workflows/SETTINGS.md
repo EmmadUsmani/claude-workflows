@@ -52,6 +52,7 @@ adding it to the settings section. Skills never guess a value for an outward-fac
 | `pr_preview_label` | *(none)* | A label that triggers preview deploys, if your CI has one | cloud-agent-work, ship-pr |
 | `state_repo` | *(none)* | A private git repo for state when running off-laptop | cloud-runtime, firefighter-loop |
 | `demo_engine` | `~/projects/demo-reel` | The narrated demo-video engine repo | demo-video |
+| `cleanup_keep` | *(none)* | Paths a disk cleanup must never offer or touch, comma-separated: backups and other only copies | mac-cleanup |
 
 _The Used by column is generated from the skills: `node scripts/settings_usage.js --write`._
 
